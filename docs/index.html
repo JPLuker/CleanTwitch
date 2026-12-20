@@ -27,7 +27,6 @@
       color: var(--text);
       font-family: 'DM Mono', monospace;
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
     /* noise overlay */
@@ -64,7 +63,7 @@
 
     h1 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(48px, 8vw, 80px);
+      font-size: clamp(26px, 8vw, 80px);
       font-weight: 800;
       line-height: 0.95;
       letter-spacing: -0.02em;
@@ -119,7 +118,7 @@
 
     .feature {
       display: grid;
-      grid-template-columns: 28px 1fr;
+      grid-template-columns: 28px minmax(0, 1fr);
       gap: 16px;
       align-items: start;
       padding: 20px 0;
@@ -160,7 +159,7 @@
 
     .step {
       display: grid;
-      grid-template-columns: 36px 1fr;
+      grid-template-columns: 36px minmax(0, 1fr);
       gap: 16px;
       padding: 20px 0;
       border-bottom: 1px solid var(--border);
@@ -180,6 +179,7 @@
     .step p { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
     code {
+      overflow-wrap: anywhere;
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 1px 6px;
@@ -239,63 +239,66 @@
       header { padding: 48px 0 40px; }
       .features, .install, .privacy { padding: 48px 0; }
     }
+    :focus-visible { outline: 3px solid #d0afff; outline-offset: 4px; }
+    .btn-primary { background: #6320c7; }
+    #download-dialog { position: fixed; margin: auto; padding: 24px; width: min(500px, calc(100% - 32px)); border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    #download-dialog::backdrop { background: rgba(0,0,0,.72); }
+    #download-dialog h2 { font: 800 24px/1.15 'Syne', sans-serif; padding-right: 48px; }
+    #download-dialog p { margin: 16px 0; line-height: 1.55; }
+    #download-dialog p:last-child { margin-bottom: 0; }
+    #download-dialog a:not(.btn) { color: #d0afff; }
+    .dialog-close { position: absolute; right: 10px; top: 10px; min-width: 44px; min-height: 44px; justify-content: center; padding: 8px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <div class="wrap">
 
     <header>
-      <div class="badge">Chrome Extension</div>
+      
       <h1>Clean<span>Twitch</span></h1>
-      <p class="tagline">Twitch without the algorithmic noise. No recommended strangers, no lewd thumbnails — just the streamers you actually follow.</p>
+      <p class="tagline">Hide Twitch’s featured carousel and channel recommendations in Chrome, Brave, or Edge. Your followed channels, search, and chat stay available.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/JPLuker/CleanTwitch/releases/latest">↓ Download</a>
-        <a class="btn btn-ghost" href="https://github.com/JPLuker/CleanTwitch">GitHub →</a>
+        <a class="btn btn-primary" id="download-trigger" href="#install">Get CleanTwitch</a>
+        
       </div>
     </header>
 
     <section class="features">
-      <p class="section-label">What it does</p>
+      <h2 class="section-label">What it hides</h2>
       <div class="feature-list">
         <div class="feature">
-          <div class="feature-icon">✕</div>
+          <div class="feature-icon" aria-hidden="true">✕</div>
           <div>
-            <h3>Kills the homepage carousel</h3>
-            <p>The big autoplay featured stream that greets you on twitch.tv is gone. No more strangers playing games you don't care about.</p>
+            <h3>Featured carousel</h3>
+            <p>Removes the autoplay carousel from the Twitch homepage.</p>
           </div>
         </div>
         <div class="feature">
           <div class="feature-icon">✕</div>
           <div>
-            <h3>Removes recommended shelves</h3>
-            <p>All "Live channels we think you'll like" rows on the homepage and following page are hidden. You see what you chose to follow, nothing else.</p>
+            <h3>Recommended channels</h3>
+            <p>Hides recommendation shelves on the home and following pages.</p>
           </div>
         </div>
         <div class="feature">
           <div class="feature-icon">✕</div>
           <div>
-            <h3>Cleans the sidebar</h3>
-            <p>The "Live Channels" section in the sidebar — non-followed streamers Twitch pushes — is removed. Only your followed channels remain.</p>
-          </div>
-        </div>
-        <div class="feature">
-          <div class="feature-icon">✓</div>
-          <div>
-            <h3>Keeps everything else</h3>
-            <p>Categories, search, your followed channels, chat — all untouched. CleanTwitch only removes content you didn't ask for.</p>
+            <h3>Sidebar recommendations</h3>
+            <p>Removes the sidebar’s recommended live channels.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="install">
-      <p class="section-label">Install</p>
+    <section class="install" id="install">
+      <h2 class="section-label">Install</h2>
       <div class="steps">
         <div class="step">
           <div class="step-num">01</div>
           <div>
             <h4>Download and unzip</h4>
-            <p>Grab the latest release zip from the button above and unzip it anywhere on your computer.</p>
+            <p><a href="https://github.com/JPLuker/CleanTwitch/releases/latest">Open the latest release</a>, download the extension ZIP, and extract it.</p>
           </div>
         </div>
         <div class="step">
@@ -309,30 +312,47 @@
           <div class="step-num">03</div>
           <div>
             <h4>Load unpacked</h4>
-            <p>Click <strong>Load unpacked</strong> and select the unzipped <code>twitch-following-redirect</code> folder.</p>
+            <p>Click <strong>Load unpacked</strong> and select the extracted folder that contains <code>manifest.json</code>.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">04</div>
           <div>
             <h4>Done</h4>
-            <p>Open Twitch. The noise is gone.</p>
+            <p>Open or refresh Twitch.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="privacy">
-      <p class="section-label">Privacy policy</p>
+    <section class="privacy" id="privacy">
+      <h2 class="section-label">Privacy policy</h2>
       <div class="privacy-card">
         <h3>CleanTwitch collects <span class="green">nothing</span>.</h3>
-        <p>CleanTwitch runs entirely on your device. It injects CSS and watches for DOM changes on <strong>twitch.tv</strong> to hide content elements. That's it.</p>
-        <p><strong>No data is collected.</strong> No analytics. No telemetry. No network requests are made by the extension. Nothing is stored, transmitted, or shared with anyone — including the developer.</p>
+        <p>CleanTwitch runs entirely on your device. It injects CSS and watches for DOM changes on <strong>twitch.tv</strong> to hide recommendations.</p>
+        <p><strong>No data is collected.</strong> The extension does not send network requests or analytics.</p>
         <p><strong>Permissions used:</strong> The extension requests access to <code>twitch.tv</code> only, solely to inject the hiding logic into the page.</p>
         <p>Last updated: May 2026. Questions? Open an issue on <a href="https://github.com/JPLuker/CleanTwitch">GitHub</a>.</p>
       </div>
     </section>
-
+    <dialog id="download-dialog" aria-labelledby="download-title">
+      <form method="dialog"><button class="btn btn-ghost dialog-close" aria-label="Close download instructions">×</button></form>
+      <h2 id="download-title">Get CleanTwitch</h2>
+      <p>Download the extension ZIP and extract it. In your browser’s extensions page, turn on Developer mode and choose <strong>Load unpacked</strong>.</p>
+      <a class="btn btn-primary" href="https://github.com/JPLuker/CleanTwitch/releases/latest">Open release downloads ↗</a>
+      <p><a href="#install" id="full-instructions">Full install instructions</a> · <a href="https://buymeacoffee.com/OSJoseph">Buy me a coffee ↗</a></p>
+    </dialog>
+    <script>
+      const dialog = document.getElementById('download-dialog');
+      if (dialog && typeof dialog.showModal === 'function') {
+        document.getElementById('download-trigger').addEventListener('click', (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          dialog.showModal();
+        });
+        document.getElementById('full-instructions').addEventListener('click', () => dialog.close());
+      }
+    </script>
     <footer>
       <p>CleanTwitch is open source and MIT licensed.</p>
       <p><a href="https://github.com/JPLuker/CleanTwitch">GitHub</a> &nbsp;·&nbsp; <a href="#privacy">Privacy policy</a></p>
